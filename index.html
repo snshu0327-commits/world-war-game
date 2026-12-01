@@ -403,7 +403,7 @@ function addLog(message){
 function update(){
 
  let d=state.date;
-
+updateTerritoryDate(d.toISOString().slice(0,10));
  document.getElementById("date").textContent=
 
  d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";
