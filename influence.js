@@ -1,4 +1,6 @@
-countries: {
+const influenceData = {
+  mode: "influence",
+  countries: {
   GER: {
     name: "ドイツ",
     color: "#111111"
