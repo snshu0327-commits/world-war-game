@@ -1,41 +1,45 @@
-
-const influenceData = {
-  mode: "influence",
-
-  countries: {
-    GER: {
-      name: "ドイツ",
-      color: "#777777"
-    },
-    ENG: {
-      name: "イギリス",
-      color: "#c94b4b"
-    },
-    FRA: {
-      name: "フランス",
-      color: "#477ac7"
-    },
-    JAP: {
-      name: "日本",
-      color: "#d85b75"
-    },
-    SOV: {
-      name: "ソ連",
-      color: "#c94747"
-    },
-    ITA: {
-      name: "イタリア",
-      color: "#55a477"
-    },
-    USA: {
-      name: "アメリカ",
-      color: "#4779a8"
-    }
+countries: {
+  GER: {
+    name: "ドイツ",
+    color: "#111111"
   },
+  ENG: {
+    name: "イギリス",
+    color: "#e53935"
+  },
+  FRA: {
+    name: "フランス",
+    color: "#2455c5"
+  },
+  JAP: {
+    name: "日本",
+    color: "#ffffff"
+  },
+  SOV: {
+    name: "ソ連",
+    color: "#8e0000"
+  },
+  ITA: {
+    name: "イタリア",
+    color: "#218c45"
+  },
+  USA: {
+    name: "アメリカ",
+    color: "#123a8c"
+  }
+},
 
   relations: {},
 
-  spheres: {}
+  spheres: {
+  GER: "GER",
+  ENG: "ENG",
+  FRA: "FRA",
+  JAP: "JAP",
+  SOV: "SOV",
+  ITA: "ITA",
+  USA: "USA"
+}
 };
 
 function setRelation(countryA, countryB, relation) {
