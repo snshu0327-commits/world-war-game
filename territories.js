@@ -13,7 +13,14 @@ const territoryData = {
     SOV: "ソ連"
   },
 
-  changes: []
+  changes: [
+  {
+    region: "JAP",
+    owner: "JAP",
+    date: "1936-01-01",
+    reason: "初期領土"
+  }
+]
 };
 
 // 領土変更を記録する
