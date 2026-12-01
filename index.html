@@ -1,0 +1,551 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>WORLD WAR 1936</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+ margin:0;background:#101923;color:#e9eef5;
+
+ font-family:Arial,"Noto Sans JP",sans-serif;
+
+}
+
+header{
+
+ background:#1c2b3b;padding:18px;
+
+ border-bottom:2px solid #52677c;
+
+}
+
+h1{font-size:24px;margin:0}
+
+.sub{color:#aab9c8;font-size:12px;margin-top:5px}
+
+main{padding:14px;max-width:850px;margin:auto}
+
+.panel{
+
+ background:#1c2b3b;border:1px solid #40556a;
+
+ border-radius:10px;padding:15px;margin-bottom:13px;
+
+}
+
+h2{font-size:17px;margin:0 0 12px}
+
+button,select,input{
+
+ background:#30465c;color:white;
+
+ border:1px solid #627b91;border-radius:7px;
+
+ padding:11px;font-size:14px;
+
+}
+
+button{cursor:pointer}
+
+button:active{background:#54718c}
+
+select,input{width:100%;margin:5px 0 10px}
+
+.stats{
+
+ display:grid;grid-template-columns:repeat(2,1fr);gap:9px;
+
+}
+
+.stat{
+
+ background:#26394d;padding:12px;border-radius:8px;
+
+}
+
+.stat small{color:#aebdcb}
+
+.stat strong{display:block;font-size:20px;margin-top:5px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+.actions button{min-height:48px}
+
+.log{
+
+ height:210px;overflow:auto;background:#111d29;
+
+ padding:10px;border-radius:7px;font-size:13px;
+
+ line-height:1.8;
+
+}
+
+.notice{
+
+ background:#493c24;border-left:4px solid #e5b44e;
+
+ padding:12px;border-radius:5px;margin:10px 0;
+
+}
+
+#map{
+
+ min-height:170px;background:#182b38;
+
+ border:1px solid #536a7c;border-radius:8px;
+
+ display:flex;align-items:center;justify-content:center;
+
+ text-align:center;color:#b9c9d8;padding:20px;
+
+}
+
+footer{text-align:center;color:#8395a6;padding:20px;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+ <h1>🌍 WORLD WAR 1936</h1>
+
+ <div class="sub">第二次世界大戦・歴史シミュレーション</div>
+
+</header>
+
+<main>
+
+<section class="panel">
+
+ <h2>ゲーム開始設定</h2>
+
+ <label>プレイする国</label>
+
+ <select id="country">
+
+  <option value="日本">日本</option>
+
+  <option value="ドイツ">ドイツ</option>
+
+  <option value="イギリス">イギリス</option>
+
+  <option value="フランス">フランス</option>
+
+  <option value="アメリカ">アメリカ</option>
+
+  <option value="ソ連">ソ連</option>
+
+  <option value="イタリア">イタリア</option>
+
+  <option value="中国">中国</option>
+
+ </select>
+
+ <label>難易度</label>
+
+ <select id="difficulty">
+
+  <option value="0">初心者</option>
+
+  <option value="1" selected>普通</option>
+
+  <option value="2">難しい</option>
+
+  <option value="3">史実重視</option>
+
+ </select>
+
+ <button onclick="startGame()" style="width:100%">1936年1月 ゲーム開始</button>
+
+</section>
+
+<div id="game" style="display:none">
+
+<section class="panel">
+
+ <h2>📅 現在の日時</h2>
+
+ <strong id="date" style="font-size:25px">1936年1月1日</strong>
+
+ <p id="countryName">日本</p>
+
+</section>
+
+<section class="panel">
+
+ <h2>📊 国家情報</h2>
+
+ <div class="stats">
+
+  <div class="stat"><small>国家予算</small><strong id="money">100</strong></div>
+
+  <div class="stat"><small>工業力</small><strong id="industry">50</strong></div>
+
+  <div class="stat"><small>軍事力</small><strong id="military">50</strong></div>
+
+  <div class="stat"><small>国民の安定度</small><strong id="stability">70%</strong></div>
+
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <h2>🗺️ 世界情勢</h2>
+
+ <div id="map">
+
+  世界地図システムは次の開発段階で追加します。
+
+  <br>領土・占領地の変化を表示する予定です。
+
+ </div>
+
+ <div id="territory"></div>
+
+</section>
+
+<section class="panel">
+
+ <h2>🔬 研究開発</h2>
+
+ <p id="researchText">研究を開始してください。</p>
+
+ <button onclick="research()">研究を進める</button>
+
+</section>
+
+<section class="panel">
+
+ <h2>🏛️ 国家への指示</h2>
+
+ <div class="actions">
+
+  <button onclick="action('economy')">🏭 産業政策</button>
+
+  <button onclick="action('military')">⚔️ 軍備強化</button>
+
+  <button onclick="action('diplomacy')">🤝 外交交渉</button>
+
+  <button onclick="action('stability')">🏛️ 国内政策</button>
+
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <h2>⌨️ 自由指示</h2>
+
+ <p style="font-size:13px;color:#b7c6d4">
+
+  国家に実行させたい政策を入力してください。
+
+ </p>
+
+ <input id="command" placeholder="例：工業力を強化する">
+
+ <button onclick="freeCommand()" style="width:100%">指示を実行</button>
+
+</section>
+
+<section class="panel">
+
+ <h2>⏳ 時間経過</h2>
+
+ <p>指示に応じて時間が進みます。</p>
+
+ <div class="actions">
+
+  <button onclick="advance(1)">1日進める</button>
+
+  <button onclick="advance(7)">1週間進める</button>
+
+  <button onclick="advance(30)">約1か月進める</button>
+
+ </div>
+
+</section>
+
+<section class="panel">
+
+ <h2>📜 世界の出来事・国家記録</h2>
+
+ <div class="log" id="log">
+
+  1936年1月1日 世界情勢が動き始めた。
+
+ </div>
+
+</section>
+
+</div>
+
+</main>
+
+<footer>WORLD WAR 1936 / Development Version 0.1</footer>
+
+<script>
+
+let state={
+
+ started:false,
+
+ country:"日本",
+
+ difficulty:1,
+
+ date:new Date(1936,0,1),
+
+ money:100,
+
+ industry:50,
+
+ military:50,
+
+ stability:70,
+
+ research:0,
+
+ researchLevel:0
+
+};
+
+const initial={
+
+ "日本":[65,65,65],
+
+ "ドイツ":[75,75,65],
+
+ "イギリス":[90,80,75],
+
+ "フランス":[75,70,70],
+
+ "アメリカ":[100,100,85],
+
+ "ソ連":[85,85,65],
+
+ "イタリア":[55,60,65],
+
+ "中国":[30,30,45]
+
+};
+
+function startGame(){
+
+ state.country=document.getElementById("country").value;
+
+ state.difficulty=Number(document.getElementById("difficulty").value);
+
+ let v=initial[state.country];
+
+ state.money=v[0];
+
+ state.industry=v[1];
+
+ state.military=v[2];
+
+ state.stability=70;
+
+ state.date=new Date(1936,0,1);
+
+ state.research=0;
+
+ state.researchLevel=0;
+
+ document.getElementById("game").style.display="block";
+
+ document.getElementById("countryName").textContent=
+
+ "操作国："+state.country;
+
+ addLog("1936年1月1日 "+state.country+"としてゲームを開始。");
+
+ update();
+
+}
+
+function addLog(message){
+
+ let log=document.getElementById("log");
+
+ log.innerHTML+="<div>・"+message+"</div>";
+
+ log.scrollTop=log.scrollHeight;
+
+}
+
+function update(){
+
+ let d=state.date;
+
+ document.getElementById("date").textContent=
+
+ d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日";
+
+ document.getElementById("money").textContent=state.money;
+
+ document.getElementById("industry").textContent=state.industry;
+
+ document.getElementById("military").textContent=state.military;
+
+ document.getElementById("stability").textContent=state.stability+"%";
+
+ document.getElementById("researchText").textContent=
+
+ "研究進捗："+Math.floor(state.research)+"% / 研究段階："+state.researchLevel;
+
+}
+
+function advance(days){
+
+ if(!state.started && document.getElementById("game").style.display==="none")return;
+
+ state.date.setDate(state.date.getDate()+days);
+
+ state.money=Math.max(0,state.money+Math.floor(days*0.2));
+
+ addLog(days+"日が経過した。現在 "+document.getElementById("date").textContent);
+
+ update();
+
+}
+
+function action(type){
+
+ if(type==="economy"){
+
+  state.industry+=2;
+
+  state.money=Math.max(0,state.money-5);
+
+  addLog("産業政策を実施。工業力が上昇。");
+
+ }
+
+ if(type==="military"){
+
+  state.military+=2;
+
+  state.money=Math.max(0,state.money-8);
+
+  addLog("軍備強化政策を実施。");
+
+ }
+
+ if(type==="diplomacy"){
+
+  state.stability=Math.min(100,state.stability+2);
+
+  addLog("外交交渉を実施。国際関係に変化が生じる可能性がある。");
+
+ }
+
+ if(type==="stability"){
+
+  state.stability=Math.min(100,state.stability+3);
+
+  state.money=Math.max(0,state.money-3);
+
+  addLog("国内政策を実施。安定度が上昇。");
+
+ }
+
+ advance(3);
+
+ update();
+
+}
+
+function research(){
+
+ let speed=[1.5,1,0.7,0.5][state.difficulty];
+
+ let bonus=state.industry/100;
+
+ state.research+=speed+bonus;
+
+ if(state.research>=100){
+
+  state.research-=100;
+
+  state.researchLevel++;
+
+  addLog("研究が完了！技術段階が上昇した。");
+
+ }else{
+
+  addLog("研究を進めた。進捗："+Math.floor(state.research)+"%");
+
+ }
+
+ advance(7);
+
+ update();
+
+}
+
+function freeCommand(){
+
+ let c=document.getElementById("command").value.trim();
+
+ if(!c)return;
+
+ addLog("国家指示："+c);
+
+ if(c.includes("工業")||c.includes("産業")){
+
+  state.industry+=2;
+
+  addLog("産業政策に着手。");
+
+ }else if(c.includes("軍")){
+
+  state.military+=2;
+
+  addLog("軍事政策に着手。");
+
+ }else if(c.includes("外交")){
+
+  addLog("外交交渉を開始。");
+
+ }else if(c.includes("研究")){
+
+  research();
+
+ }else{
+
+  addLog("指示を受け付けた。詳細な行動システムは開発中。");
+
+ }
+
+ document.getElementById("command").value="";
+
+ advance(2);
+
+ update();
+
+}
+
+</script>
+
+</body>
+
+</html>
