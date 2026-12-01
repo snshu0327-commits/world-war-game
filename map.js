@@ -86,29 +86,7 @@ async function renderInfluenceMap() {
     const path = d3.geoPath().projection(projection);
 
     svg.selectAll("path")
-      .data(countries.features)
-      .join("path")
-      .attr("d", path)
-      .attr("fill", d => {
-        const code = countryNumberToCode[String(d.id)];
-
-        if (!code) return "#d0d0d0";
-
-        if (influenceData.mode === "influence") {
-          const leader = influenceData.spheres[code];
-          return leader ? getSphereColor(leader) : "#d0d0d0";
-        }
-
-        const relation =
-          influenceData.relations["JAP_" + code] || "neutral";
-
-        return getRelationColor(relation);
-      })
-      .attr("stroke", "#202a35")
-      .attr("stroke-width", 0.7)
-      .append("title")
-      .text(d => {
-        const code = countryNumberToCode[String(d.id)];
+んumberToCode[String(d.id)];
 
         if (
           code &&
