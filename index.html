@@ -115,7 +115,19 @@ select,input{width:100%;margin:5px 0 10px}
 }
 
 footer{text-align:center;color:#8395a6;padding:20px;font-size:12px}
+#world-map {
+  width: 100%;
+  min-height: 420px;
+  background: #b9d9e8;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
+#world-map svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 </style>
 
 </head>
@@ -210,13 +222,9 @@ footer{text-align:center;color:#8395a6;padding:20px;font-size:12px}
 
  <h2>🗺️ 世界情勢</h2>
 
- <div id="map">
-
-  世界地図システムは次の開発段階で追加します。
-
-  <br>領土・占領地の変化を表示する予定です。
-
- </div>
+<div id="map">
+  <div id="world-map"></div>
+</div>
 
  <div id="territory"></div>
 
@@ -545,7 +553,6 @@ function freeCommand(){
 }
 
 </script>
-<div id="world-map"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
