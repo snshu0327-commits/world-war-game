@@ -58,8 +58,8 @@ async function renderInfluenceMap() {
 
   try {
     const response = await fetch(
-      "https://jsdelivr.net"
-    );
+  "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
+);
 
     if (!response.ok) {
       throw new Error("地図データを取得できませんでした");
