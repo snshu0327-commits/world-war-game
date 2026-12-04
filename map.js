@@ -6,7 +6,8 @@ const countryNumberToCode = {
   "392": "JAP",
   "643": "SOV",
   "380": "ITA",
-  "840": "USA"
+  "840": "USA",
+  "156": "CHI" // 中国も追加しておくと便利です
 };
 
 // 地図の切り替えボタン
@@ -26,13 +27,13 @@ function addMapModeButtons() {
   const influenceButton = document.createElement("button");
   influenceButton.textContent = "勢力圏マップ";
   influenceButton.onclick = () => {
-    setMapMode("influence");
+    if (typeof setMapMode === "function") setMapMode("influence");
   };
 
   const diplomacyButton = document.createElement("button");
   diplomacyButton.textContent = "外交関係マップ";
   diplomacyButton.onclick = () => {
-    setMapMode("diplomacy");
+    if (typeof setMapMode === "function") setMapMode("diplomacy");
   };
 
   controls.append(influenceButton, diplomacyButton);
@@ -57,7 +58,7 @@ async function renderInfluenceMap() {
 
   try {
     const response = await fetch(
-      "https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json"
+      "https://jsdelivr.net"
     );
 
     if (!response.ok) {
@@ -85,16 +86,27 @@ async function renderInfluenceMap() {
 
     const path = d3.geoPath().projection(projection);
 
+    // ここから欠損していた描画処理を復元
     svg.selectAll("path")
-んumberToCode[String(d.id)];
-
-        if (
-          code &&
-          influenceData.countries[code]
-        ) {
+      .data(countries.features)
+      .enter()
+      .append("path")
+      .attr("d", path)
+      .attr("stroke", "#40556a")
+      .attr("stroke-width", 0.5)
+      .attr("fill", (d) => {
+        const code = countryNumberToCode[String(d.id)];
+        if (code && influenceData.countries[code]) {
+          return influenceData.countries[code].color || "#d8e2dc";
+        }
+        return "#e9ecef"; // その他の国のデフォルト色
+      })
+      .append("title")
+      .text((d) => {
+        const code = countryNumberToCode[String(d.id)];
+        if (code && influenceData.countries[code]) {
           return influenceData.countries[code].name;
         }
-
         return "その他の国";
       });
 
